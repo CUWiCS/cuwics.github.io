@@ -1,0 +1,9 @@
+{%- comment -%} Hidden until the script in blog.html runs, so every post stays visible without JavaScript. {%- endcomment -%}
+{% if include.count > 3 %}
+<div class="blog-toggle-wrap" hidden>
+  <button type="button" class="blog-toggle" aria-controls="{{ include.section }}" aria-expanded="false">
+    <span class="blog-toggle-label" data-collapsed="Show all {{ include.count }} {{ include.section }} posts" data-expanded="Show fewer {{ include.section }} posts">Show all {{ include.count }} {{ include.section }} posts</span>
+    <i class="fa fa-chevron-down" aria-hidden="true"></i>
+  </button>
+</div>
+{% endif %}

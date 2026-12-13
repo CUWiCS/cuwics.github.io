@@ -181,64 +181,6 @@
   transition: transform 0.3s ease;
 }
 
-/* Event Categories Horizontal Cards */
-.event-category-horizontal {
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  border-radius: 20px;
-  padding: 30px;
-  margin-bottom: 0;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  display: flex;
-  align-items: center;
-  border: 2px solid transparent;
-  height: 100%;
-  width: 100%;
-}
-
-.category-icon-left {
-  width: 70px;
-  height: 70px;
-  background: #ff69b4;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 25px;
-  box-shadow: 0 5px 15px rgba(255,105,180,0.3);
-  flex-shrink: 0;
-}
-
-.category-icon-left i {
-  color: #fff;
-  font-size: 1.8rem;
-}
-
-.category-content h4 {
-  color: #1a1a1a;
-  font-weight: bold;
-  margin-bottom: 10px;
-  font-size: 1.5rem;
-}
-
-.category-content p {
-  line-height: 1.5;
-  margin: 0;
-  font-size: 1.2rem;
-}
-
-/* Ensure equal height columns for event categories */
-#events .row {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0 -15px;
-}
-
-#events .col-lg-6 {
-  display: flex;
-  padding: 0 15px;
-  margin-bottom: 30px;
-}
-
 /* Ensure equal height columns for Recent Blog Posts */
 #news .row {
   display: flex;
@@ -476,119 +418,6 @@
 
 .member-email:hover {
   color: #1a1a1a;
-}
-
-/* Timeline Styles */
-.timeline {
-  position: relative;
-  padding: 0;
-  list-style: none;
-}
-
-.timeline-panel {
-  background: #f8f9fa;
-  border-radius: 15px;
-  padding: 30px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  margin: 0 auto;
-  max-width: 500px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.timeline-panel:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-}
-
-.timeline-panel h4 {
-  color: #1a1a1a;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-.timeline-panel p {
-  line-height: 1.6;
-}
-
-.timeline-image {
-  background-color: #ff69b4;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 20px;
-  box-shadow: 0 5px 15px rgba(255,105,180,0.3);
-  transition: transform 0.3s ease;
-}
-
-.timeline-image img {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.timeline-image:hover {
-  transform: scale(1.1);
-}
-
-.timeline li {
-  position: relative;
-  margin-bottom: 50px;
-}
-
-.timeline li:last-child {
-  margin-bottom: 0;
-}
-
-.timeline li:last-child .timeline-image {
-  float: none;
-  margin: 0 auto;
-}
-
-/* Timeline alternating layout */
-.timeline::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  margin-left: -1px;
-  background-color: #ff69b4;
-}
-
-.timeline > li:nth-child(odd) .timeline-panel {
-  float: left;
-  width: 41%;
-  padding-right: 30px;
-  text-align: right;
-}
-
-.timeline > li:nth-child(even) .timeline-panel {
-  float: right;
-  width: 41%;
-  padding-left: 30px;
-  text-align: left;
-}
-
-.timeline > li:nth-child(odd) .timeline-image {
-  float: right;
-  margin-left: 30px;
-}
-
-.timeline > li:nth-child(even) .timeline-image {
-  float: left;
-  margin-right: 30px;
-}
-
-/* Clear floats */
-.timeline > li::after {
-  content: '';
-  display: table;
-  clear: both;
 }
 
 /* PDF Container */
@@ -1120,23 +949,6 @@
 
 /* Responsive adjustments */
 @media (max-width: 767px) {
-  .timeline::before {
-    left: 40px;
-  }
-  
-  .timeline > li .timeline-panel {
-    width: calc(100% - 90px);
-    float: right;
-    padding-left: 30px;
-    text-align: left;
-  }
-  
-  .timeline > li .timeline-image {
-    float: left;
-    margin-right: 30px;
-    margin-left: 0;
-  }
-  
   .navbar-nav {
     text-align: center;
     padding: 20px 0;
