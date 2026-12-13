@@ -133,6 +133,11 @@
   
   /* Responsive adjustments */
   @media (max-width: 767px) {
+    /* Let the menu use the full screen so an open dropdown doesn't cut off the last links */
+    .navbar-fixed-top .navbar-collapse {
+      max-height: calc(100vh - 52px);
+    }
+
     .navbar-nav {
       text-align: center;
       padding: 20px 0;

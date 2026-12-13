@@ -1,0 +1,15 @@
+{%- comment -%}
+  Short preview of a post. Cutting the post at 50 words can leave a formatting tag
+  open, which would spill into the rest of the page, so close any that are left over.
+{%- endcomment -%}
+{%- assign excerpt = include.post.content | truncatewords: 50 -%}
+{{ excerpt }}
+{%- assign inline_tags = "strong,em,a" | split: "," -%}
+{%- for tag in inline_tags -%}
+  {%- assign open_tag = "<" | append: tag | append: ">" -%}
+  {%- assign open_tag_attrs = "<" | append: tag | append: " " -%}
+  {%- assign close_tag = "</" | append: tag | append: ">" -%}
+  {%- assign opened = excerpt | replace: open_tag_attrs, open_tag | split: open_tag | size -%}
+  {%- assign closed = excerpt | append: " " | split: close_tag | size -%}
+  {%- if opened > closed -%}{{ close_tag }}{%- endif -%}
+{%- endfor -%}

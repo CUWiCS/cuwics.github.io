@@ -69,89 +69,58 @@ title: Home
 <!-- Removed legacy commented Upcoming Events block -->
 
 <!-- Event Categories Section -->
-<section id="events" style="padding: 80px 0; background: #fff;">
+<section id="events" style="padding: 50px 0; background: #fff;">
   <div class="container">
     <div class="row">
       <div class="col-lg-12 text-center">
         <h2 class="section-heading">Event Categories</h2>
-        <h3 class="section-subheading text-muted">Discover the different types of events we host throughout the year.</h3>
+        <h3 class="section-subheading text-muted" style="margin-bottom: 30px;">Discover the different types of events we host throughout the year.</h3>
       </div>
     </div>
-    
-    <div class="row">
-      <div class="col-lg-6 col-md-6">
-        <div class="event-category-horizontal">
-          <div class="category-icon-left">
-            <i class="fa fa-graduation-cap"></i>
-          </div>
-          <div class="category-content">
-            <h4>Academic Events</h4>
-            <p class="text-muted">Study sessions, exam prep, and academic workshops to help you succeed in your CS courses.</p>
-          </div>
+    <div class="event-category-grid">
+      <div class="event-category">
+        <div class="event-category-icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div>
+        <div>
+          <h4>Academic Events</h4>
+          <p class="text-muted">Study sessions, exam prep, and academic workshops to help you succeed in your CS courses.</p>
         </div>
       </div>
-      
-      <div class="col-lg-6 col-md-6">
-        <div class="event-category-horizontal">
-          <div class="category-icon-left">
-            <i class="fa fa-users"></i>
-          </div>
-          <div class="category-content">
-            <h4>Community Events</h4>
-            <p class="text-muted">Social gatherings, networking events, and community building activities for women in CS.</p>
-          </div>
+      <div class="event-category">
+        <div class="event-category-icon"><i class="fa fa-users" aria-hidden="true"></i></div>
+        <div>
+          <h4>Community Events</h4>
+          <p class="text-muted">Social gatherings, networking events, and community building activities for women in CS.</p>
         </div>
       </div>
-      
-      <div class="col-lg-6 col-md-6">
-        <div class="event-category-horizontal">
-          <div class="category-icon-left">
-            <i class="fa fa-briefcase"></i>
-          </div>
-          <div class="category-content">
-            <h4>Corporate Events</h4>
-            <p class="text-muted">Company visits, tech talks, and career development opportunities with industry partners.</p>
-          </div>
+      <div class="event-category">
+        <div class="event-category-icon"><i class="fa fa-briefcase" aria-hidden="true"></i></div>
+        <div>
+          <h4>Corporate Events</h4>
+          <p class="text-muted">Company visits, tech talks, and career development opportunities with industry partners.</p>
         </div>
       </div>
-      
-      <div class="col-lg-6 col-md-6">
-        <div class="event-category-horizontal">
-          <div class="category-icon-left">
-            <i class="fa fa-code"></i>
-          </div>
-          <div class="category-content">
-            <h4>Technical Workshops</h4>
-            <p class="text-muted">Hands-on coding workshops, hackathons, and technical skill-building sessions.</p>
-          </div>
+      <div class="event-category">
+        <div class="event-category-icon"><i class="fa fa-code" aria-hidden="true"></i></div>
+        <div>
+          <h4>Technical Workshops</h4>
+          <p class="text-muted">Hands-on coding workshops, hackathons, and technical skill-building sessions.</p>
         </div>
       </div>
-      
-      <div class="col-lg-6 col-md-6">
-        <div class="event-category-horizontal">
-          <div class="category-icon-left">
-            <i class="fa fa-heart"></i>
-          </div>
-          <div class="category-content">
-            <h4>Wellness Events</h4>
-            <p class="text-muted">Mental health workshops, stress relief activities, and wellness-focused community events.</p>
-          </div>
+      <div class="event-category">
+        <div class="event-category-icon"><i class="fa fa-heart" aria-hidden="true"></i></div>
+        <div>
+          <h4>Wellness Events</h4>
+          <p class="text-muted">Mental health workshops, stress relief activities, and wellness-focused community events.</p>
         </div>
       </div>
-      
-      <div class="col-lg-6 col-md-6">
-        <div class="event-category-horizontal">
-          <div class="category-icon-left">
-            <i class="fa fa-star"></i>
-          </div>
-          <div class="category-content">
-            <h4>Special Events</h4>
-            <p class="text-muted">Annual celebrations, guest speaker series, and special milestone events for our community.</p>
-          </div>
+      <div class="event-category">
+        <div class="event-category-icon"><i class="fa fa-star" aria-hidden="true"></i></div>
+        <div>
+          <h4>Special Events</h4>
+          <p class="text-muted">Annual celebrations, guest speaker series, and special milestone events for our community.</p>
         </div>
       </div>
     </div>
-  
   </div>
 </section>
 
@@ -177,7 +146,7 @@ title: Home
             </h3>
           </div>
           <div class="panel-body" style="padding: 10px;">
-            <div class="post-content">{{ post.content | truncatehtml | truncatewords: 50 }}</div>
+            <div class="post-content">{% include post_excerpt.html post=post %}</div>
             <a class="post-link read-more-link" target="_blank" href="{{ post.url | prepend: site.baseurl }}" style="color: #ff69b4;">
               &lt;read more&gt;
             </a>
@@ -194,46 +163,61 @@ title: Home
   </div>
 </section>
 
+{% include sponsors.html %}
+
 <style>
-  .event-category-horizontal {
-    display: flex;
-    align-items: center;
-    background: #fff;
-    border-radius: 15px;
-    padding: 25px;
-    margin-bottom: 20px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    border-left: 4px solid #ff69b4;
+  .event-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
   }
 
-  .category-icon-left {
-    width: 60px;
-    height: 60px;
-    background: linear-gradient(135deg, #ff69b4 0%, #e55aa0 100%);
+  .event-category {
+    display: flex;
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid #eee;
+    border-left: 3px solid #ff69b4;
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .event-category-icon {
+    width: 36px;
+    height: 36px;
+    background: #ff69b4;
+    color: #fff;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-right: 20px;
+    margin-right: 14px;
     flex-shrink: 0;
-  }
-  
-  .category-icon-left i {
-    color: #fff;
     font-size: 1.5rem;
   }
-  
-  .category-content h4 {
+
+  .event-category h4 {
     color: #1a1a1a;
-    margin-bottom: 10px;
-    font-weight: 600;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 0 4px;
   }
-  
-  .category-content p {
-    margin-bottom: 0;
-    line-height: 1.6;
+
+  .event-category p {
+    font-size: 1.3rem;
+    line-height: 1.45;
+    margin: 0;
   }
-  
+
+  @media (max-width: 991px) {
+    .event-category-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .event-category-grid { grid-template-columns: 1fr; gap: 10px; }
+    .event-category { padding: 12px 14px; }
+  }
+
   .instagram-post-card {
     transition: all 0.3s ease;
   }

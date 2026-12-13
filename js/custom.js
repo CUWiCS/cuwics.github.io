@@ -43,7 +43,7 @@ $(document).ready(function() {
 
     // Animate elements on scroll
     function animateOnScroll() {
-        $('.event-category-horizontal, .sponsor-card, .team-card, .subscription-card').each(function() {
+        $('.event-category, .sponsor-card, .team-card, .subscription-card').each(function() {
             var elementTop = $(this).offset().top;
             var elementBottom = elementTop + $(this).outerHeight();
             var viewportTop = $(window).scrollTop();
@@ -85,8 +85,8 @@ $(document).ready(function() {
         $(this).toggleClass('active');
     });
 
-    // Close mobile menu when clicking on a link
-    $('.navbar-nav li a').on('click', function() {
+    // Close mobile menu when clicking on a link (but not when opening a dropdown)
+    $('.navbar-nav li a').not('.dropdown-toggle').on('click', function() {
         if ($(window).width() < 768) {
             $('.navbar-collapse').collapse('hide');
             $('.navbar-toggle').removeClass('active');

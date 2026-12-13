@@ -66,7 +66,7 @@ title: Blog
                   </h3>
                 </div>
                 <div class="panel-body" style="padding: 10px;">
-                  <div class="post-content">{{ post.content | truncatehtml | truncatewords: 50 }}</div>
+                  <div class="post-content">{% include post_excerpt.html post=post %}</div>
                   <a class="post-link read-more-link" target="_blank" href="{{ post.url | prepend: site.baseurl }}" style="color: #ff69b4;">
                     &lt;read more&gt;
                   </a>
@@ -85,6 +85,7 @@ title: Blog
           {% if remainder != 0 %}
             </div>
           {% endif %}
+          {% include blog_toggle.html section="academic" count=academic_count %}
         </div>
         
         <!-- Professional Section -->
@@ -122,7 +123,7 @@ title: Blog
                   </h3>
                 </div>
                 <div class="panel-body" style="padding: 10px;">
-                  <div class="post-content">{{ post.content | truncatehtml | truncatewords: 50 }}</div>
+                  <div class="post-content">{% include post_excerpt.html post=post %}</div>
                   <a class="post-link read-more-link" target="_blank" href="{{ post.url | prepend: site.baseurl }}" style="color: #ff69b4;">
                     &lt;read more&gt;
                   </a>
@@ -141,6 +142,7 @@ title: Blog
           {% if rem2 != 0 %}
             </div>
           {% endif %}
+          {% include blog_toggle.html section="professional" count=professional_count %}
         </div>
         
         <!-- Community Section -->
@@ -177,7 +179,7 @@ title: Blog
                   </h3>
                 </div>
                 <div class="panel-body" style="padding: 10px;">
-                  <div class="post-content">{{ post.content | truncatehtml | truncatewords: 50 }}</div>
+                  <div class="post-content">{% include post_excerpt.html post=post %}</div>
                   <a class="post-link read-more-link" target="_blank" href="{{ post.url | prepend: site.baseurl }}" style="color: #ff69b4;">
                     &lt;read more&gt;
                   </a>
@@ -195,6 +197,7 @@ title: Blog
           {% if rem3 != 0 %}
             </div>
           {% endif %}
+          {% include blog_toggle.html section="community" count=community_count %}
         </div>
 
         
@@ -281,6 +284,82 @@ title: Blog
     box-shadow: 0 8px 25px rgba(0,0,0,0.15);
   }
 </style>
+
+<!-- Expand/collapse each blog section -->
+<style>
+  /* Collapsed sections show only the first row (the 3 newest posts) */
+  #news .blog-section.is-collapsed > .row ~ .row {
+    display: none !important;
+  }
+
+  /* Stays in view while scrolling an expanded section, so it can be closed from anywhere */
+  .blog-toggle-wrap {
+    position: sticky;
+    bottom: 30px;
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  /* Sit above the back to top button on small screens */
+  @media (max-width: 767px) {
+    .blog-toggle-wrap {
+      bottom: 95px;
+    }
+  }
+
+  .blog-toggle {
+    pointer-events: auto;
+    background-color: #ff69b4;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 24px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+  }
+
+  .blog-toggle:hover {
+    background-color: #e55aa0;
+  }
+
+  .blog-toggle:focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 2px;
+  }
+
+  .blog-toggle .fa {
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+  }
+
+  .blog-toggle[aria-expanded="true"] .fa {
+    transform: rotate(180deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.blog-toggle').forEach(function(button) {
+    const section = button.closest('.blog-section');
+    const label = button.querySelector('.blog-toggle-label');
+
+    section.classList.add('is-collapsed');
+    button.parentElement.hidden = false;
+
+    button.addEventListener('click', function() {
+      const expanded = !section.classList.toggle('is-collapsed');
+      button.setAttribute('aria-expanded', expanded);
+      label.textContent = expanded ? label.dataset.expanded : label.dataset.collapsed;
+
+      // Collapsing removes a lot of height, so return to the top of the section
+      if (!expanded) {
+        window.scrollTo(0, section.getBoundingClientRect().top + window.pageYOffset - 70);
+      }
+    });
+  });
+</script>
 
 <!-- Back to Top Button -->
 <button id="backToTop" class="back-to-top-btn" onclick="scrollToTop()" style="display: none;">
